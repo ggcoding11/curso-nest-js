@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 import { Product } from './products.entity.js';
 
 @Injectable()
@@ -13,9 +13,11 @@ export class ProductsService {
     return this.productList;
   }
 
-  public findById(id: number): Product {
-    
+  public findById(id: number): Product | undefined {
+    const product: Product | undefined = this.productList.find(
+      (product) => product._id == id,
+    );
 
-    return this.productList.find((product) => product._id == id);
+    return product;
   }
 }

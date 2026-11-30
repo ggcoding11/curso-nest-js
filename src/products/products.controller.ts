@@ -1,4 +1,11 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  HttpException,
+  HttpStatus,
+  NotFoundException,
+  Param,
+} from '@nestjs/common';
 import { ProductsService } from './products.service.js';
 import { Product } from './products.entity.js';
 
@@ -11,8 +18,14 @@ export class ProductsController {
     return this.productsService.findAll();
   }
 
-  @Get(":id")
-  public findById(@Param("id") id: number): Product {
-    return this.productsService.findById(id);
+  @Get(':id')
+  public findById(@Param('id') id: number): Product {
+    const product = this.productsService.findById(id);
+
+    if (!product) {
+      throw new NotFoundException('Produto não encontrado');
+    }
+
+    return product;
   }
 }
