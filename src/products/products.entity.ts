@@ -12,4 +12,12 @@ export class Product {
   public get _id(): number {
     return this.id;
   }
+
+  public get _name(): string {
+    return this.name;
+  }
+
+  public get _price(): number {
+    return this.price;
+  }
 }
