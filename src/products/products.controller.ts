@@ -1,16 +1,19 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpException,
   HttpStatus,
   NotFoundException,
   Param,
   Post,
+  Put,
 } from '@nestjs/common';
 import { ProductsService } from './products.service.js';
 import { Product } from './products.entity.js';
 import { CreateProductDTO } from './dto/create-product.dto.js';
+import { UpdateProductDTO } from './dto/update-product.dto.js';
 
 @Controller('products')
 export class ProductsController {
@@ -26,16 +29,21 @@ export class ProductsController {
     return this.productsService.create(data);
   }
 
+  @Put(':id')
+  public update(
+    @Body() data: UpdateProductDTO,
+    @Param('id') id: number,
+  ): Product {
+    return this.productsService.update(data, id);
+  }
+
+  @Delete(':id')
+  public deleteById(@Param('id') id: number): void {
+    this.productsService.deleteById(id);
+  }
+
   @Get(':id')
   public findById(@Param('id') id: number): Product {
-    console.log(id)
-
-    const product = this.productsService.findById(id);
-
-    if (!product) {
-      throw new NotFoundException('Produto não encontrado');
-    }
-
-    return product;
+    return this.productsService.findById(id);
   }
 }
