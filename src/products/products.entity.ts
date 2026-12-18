@@ -9,23 +9,23 @@ export class Product {
     this.price = price;
   }
 
-  public get getId(): number {
+  public get _id(): number {
     return this.id;
   }
 
-  public get getName(): string {
+  public get _name(): string {
     return this.name;
   }
 
-  public get getPrice(): number {
+  public get _price(): number {
     return this.price;
   }
 
-  public set setName(name: string) {
+  public set _name(name: string) {
     this.name = name;
   }
 
-  public set setPrice(price: number) {
+  public set _price(price: number) {
     this.price = price;
   }
 }

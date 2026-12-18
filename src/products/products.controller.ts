@@ -7,6 +7,7 @@ import {
   HttpStatus,
   NotFoundException,
   Param,
+  Patch,
   Post,
   Put,
 } from '@nestjs/common';
@@ -14,6 +15,7 @@ import { ProductsService } from './products.service.js';
 import { Product } from './products.entity.js';
 import { CreateProductDTO } from './dto/create-product.dto.js';
 import { UpdateProductDTO } from './dto/update-product.dto.js';
+import { PartialUpdateDTO } from './dto/partial-update.dto.js';
 
 @Controller('products')
 export class ProductsController {
@@ -45,5 +47,13 @@ export class ProductsController {
   @Get(':id')
   public findById(@Param('id') id: number): Product {
     return this.productsService.findById(id);
+  }
+
+  @Patch(':id')
+  public partialUpdate(
+    @Body() data: PartialUpdateDTO,
+    @Param('id') id: number,
+  ): Product {
+    return this.productsService.partialUpdate(id, data);
   }
 }
